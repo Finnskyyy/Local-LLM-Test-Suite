@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modellprüfstand · LLM Benchmarks</title><link rel="stylesheet" href="/ui.css"><script defer src="/ui.js"></script></head>
+<body>
+<header><div class="top wrap"><a class="brand" href="#konfiguration"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Modellprüfstand</a><nav aria-label="Ansicht"><a href="#konfiguration" id="navConfig">Konfiguration</a><a href="#ergebnisse" id="navResults">Ergebnisse</a><a href="/archiv">Laufarchiv</a></nav><span class="activity" id="activity">Verbinde …</span></div></header>
+<main class="wrap">
+<p id="alert" role="alert" hidden></p>
+<section id="config">
+<div class="intro"><h1>Testlauf konfigurieren</h1><p>Modell, Umfang und Benchmarks für einen sequenziellen Lauf auswählen.</p></div>
+<form id="form"><div class="columns">
+<section class="panel setup"><h2>Modellzugang</h2>
+<label for="provider">Anbieter</label><select id="provider"></select>
+<div id="localFields"><label for="base">Serveradresse</label><input id="base" type="url" value="http://127.0.0.1:8080"><p class="hint">Der Modellserver muss laufen. Unterstützt er automatisches Laden, lädt er die ausgewählte Variante beim ersten Aufruf.</p></div>
+<div id="account" hidden><div class="actions"><button type="button" class="secondary" id="login">Beim Anbieter anmelden</button><button type="button" class="linkbtn" id="status">Status prüfen</button></div><p class="hint" id="accountHint"></p></div>
+<label for="model">Modell</label><input id="model" list="modelsList" autocomplete="off" placeholder="Modell-ID"><datalist id="modelsList"></datalist>
+<button class="linkbtn" id="models" type="button">Verfügbare Modelle abrufen</button>
+<div id="quantField"><label for="quantization">Gewichtsquantisierung</label><input id="quantization" maxlength="80" autocomplete="off" aria-describedby="quantHint" placeholder="z. B. Q6_K oder Q8_0"><p class="hint" id="quantHint"></p></div>
+<label for="effort">Thinking / Effort</label><select id="effort" aria-describedby="effortHint"></select><p class="hint" id="effortHint"></p>
+<hr><h2>Umfang</h2><label for="limit">Fälle je Qualitätsbenchmark</label><select id="limit"><option value="1">1 Fall</option><option value="5" selected>5 Fälle</option><option value="25">25 Fälle</option><option value="all">Gesamter Testsatz</option></select>
+<div id="repeatField"><label for="reps">Messungen je Kontextlänge</label><select id="reps"><option value="1">1 Messung</option><option value="3" selected>3 Messungen</option><option value="5">5 Messungen</option></select><details class="speed-settings"><summary>Messverfahren &amp; Tokenizer</summary><p class="hint">Basalt und llama.cpp liefern native Timings. Für andere Server nutzt die Suite llama-benchy. Ein eigener Tokenizer wählt llama-benchy ausdrücklich aus.</p><label for="tokenizer">Hugging-Face-Tokenizer oder lokaler Pfad</label><input id="tokenizer" placeholder="Automatisch"></details></div>
+</section>
+<section class="panel plan"><div class="section-head"><h2>Testreihenfolge</h2><span id="selected"></span></div><div id="stages"></div></section>
+</div><div class="startbar"><p id="startHint"></p><button class="primary" type="submit" id="start">Testlauf starten <b aria-hidden="true">→</b></button></div></form></section>
+<section id="results" hidden><div class="intro"><h1>Ergebnisse</h1><p>Qualität, Laufstatus und Geschwindigkeitsmessungen deiner Modelle vergleichen.</p></div><div id="empty" class="panel"><h2>Noch keine Testläufe</h2><p>Hier erscheinen die Messwerte, sobald du einen Lauf startest.</p><a class="linkbtn" href="#konfiguration">Zur Konfiguration →</a></div>
+<div id="history" hidden><div class="panel selectors"><div><label for="run">Testlauf</label><select id="run"></select></div><div><label for="compare">Vergleichen mit</label><select id="compare"></select></div></div><div id="report"></div></div></section>
+</main></body></html>
+

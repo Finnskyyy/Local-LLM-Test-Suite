@@ -1,0 +1,10 @@
+/.venv/
+/.cache/
+/runs/
+/Start-Langkontext.ps1
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.gguf
+*.basalt
